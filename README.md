@@ -168,6 +168,25 @@ contains a ten-pair excerpt from the [`GPT_Storybook_Anime_Style_Images`](https:
 dataset. It is included as a documentation and UI-preview example, not as a
 complete training set. More detail is in [`data/README.md`](data/README.md).
 
+### Bundled ten-image excerpt
+
+Click any image to open the full 512×512 file committed to this repository.
+
+| 1 | 2 | 3 | 4 | 5 |
+|:---:|:---:|:---:|:---:|:---:|
+| [![Storybook Anime example 1](data/example-storybook-anime/images/gpt_storybook_anime_0001.png)](data/example-storybook-anime/images/gpt_storybook_anime_0001.png) | [![Storybook Anime example 2](data/example-storybook-anime/images/gpt_storybook_anime_0002.png)](data/example-storybook-anime/images/gpt_storybook_anime_0002.png) | [![Storybook Anime example 3](data/example-storybook-anime/images/gpt_storybook_anime_0003.png)](data/example-storybook-anime/images/gpt_storybook_anime_0003.png) | [![Storybook Anime example 4](data/example-storybook-anime/images/gpt_storybook_anime_0004.png)](data/example-storybook-anime/images/gpt_storybook_anime_0004.png) | [![Storybook Anime example 5](data/example-storybook-anime/images/gpt_storybook_anime_0005.png)](data/example-storybook-anime/images/gpt_storybook_anime_0005.png) |
+| 6 | 7 | 8 | 9 | 10 |
+| [![Storybook Anime example 6](data/example-storybook-anime/images/gpt_storybook_anime_0006.png)](data/example-storybook-anime/images/gpt_storybook_anime_0006.png) | [![Storybook Anime example 7](data/example-storybook-anime/images/gpt_storybook_anime_0007.png)](data/example-storybook-anime/images/gpt_storybook_anime_0007.png) | [![Storybook Anime example 8](data/example-storybook-anime/images/gpt_storybook_anime_0008.png)](data/example-storybook-anime/images/gpt_storybook_anime_0008.png) | [![Storybook Anime example 9](data/example-storybook-anime/images/gpt_storybook_anime_0009.png)](data/example-storybook-anime/images/gpt_storybook_anime_0009.png) | [![Storybook Anime example 10](data/example-storybook-anime/images/gpt_storybook_anime_0010.png)](data/example-storybook-anime/images/gpt_storybook_anime_0010.png) |
+
+The first three rows of the bundled [`metadata.jsonl`](data/example-storybook-anime/metadata.jsonl)
+show the exact image-to-caption mapping consumed by the trainer:
+
+```jsonl
+{"file_name":"images/gpt_storybook_anime_0001.png","text":"Storybook Anime Style, an original young man with messy brown hair and tired eyes, wearing a faded blue jacket, sitting on stone steps outside a village shop, holding a small paper parcel, afternoon sunlight, no text, no watermark"}
+{"file_name":"images/gpt_storybook_anime_0002.png","text":"Storybook Anime Style, two original teenage girls walking together under umbrellas on a rainy village street, one wearing a navy rain cape and the other a muted green cardigan and skirt, puddle reflections, soft lantern glow, intimate rainy-day atmosphere, no text, no watermark"}
+{"file_name":"images/gpt_storybook_anime_0003.png","text":"Storybook Anime Style, an original young woman with freckles and soft green eyes, wearing a dark apron and garden gloves, kneeling beside a flower bed with soil on her hands, warm morning sunlight, no text, no watermark"}
+```
+
 ## Command line
 
 The GUI and CLI call the same pinned wrapper and JSON recipes.
