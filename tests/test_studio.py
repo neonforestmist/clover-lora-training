@@ -97,7 +97,7 @@ class CloverStudioTests(unittest.TestCase):
         self.assertNotIn("--push_to_hub", command)
 
     def test_macos_training_uses_zero_workers_and_project_accelerate(self) -> None:
-        values = studio.local_training_values("data/example-monet")
+        values = studio.local_training_values("data/example-storybook-anime")
         config = studio.make_config(values)
         with patch("train_lora.platform.system", return_value="Darwin"):
             command = studio.training_command(
@@ -118,7 +118,7 @@ class CloverStudioTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "style-lora"
             (output / "checkpoint-500").mkdir(parents=True)
-            values = studio.local_training_values("data/example-monet")
+            values = studio.local_training_values("data/example-storybook-anime")
             values["output_dir"] = str(output)
             command = studio.training_command(
                 studio.make_config(values),
