@@ -12,10 +12,6 @@ The base model stays shared. A rank-16 style is roughly 6.9 MB and remains a
 normal `.safetensors` file; the iOS app loads it into 144 Core ML state tensors
 instead of downloading another roughly 648 MB U-Net.
 
-<p align="center">
-  <img src="assets/gui-training.png" alt="Native Clover trainer window" width="1200">
-</p>
-
 ## Start the desktop app
 
 Training and Core ML style packaging work on macOS and Windows with Python
@@ -73,12 +69,14 @@ localhost and there is no share mode.
 ## Training workspace
 
 Choose a local dataset folder containing `images/` and `metadata.jsonl`.
-The trainer fills an editable **Trigger phrase** from the first caption.
-Select **Check dataset** to verify and preview it, then select **Train style**.
+The **Trigger phrase** is optional. Leave it blank and the trainer derives it
+from the text before the first comma in the first caption. If you provide one,
+the trainer checks that it appears at the start of every caption. Select
+**Check dataset** to verify and preview it, then select **Train style**.
 Every valid metadata row is loaded; a
 100-image folder reports and previews all 100 training pairs.
 
-The app derives the style name from the folder name, checks that the chosen
+The app derives the style name from the folder name, checks that a supplied
 trigger starts every caption, uses Clover's standard rank-16 settings, and
 saves the result under `outputs/<folder-name>-lora`. Logs are available under
 **Show log and samples**, but there are no additional training inputs. If a run
@@ -87,6 +85,18 @@ is interrupted, selecting **Train style** again resumes its latest checkpoint.
 On macOS, inline epoch image previews are disabled because repeatedly loading
 the complete inference pipeline can exhaust unified memory and swap. This does
 not change the trained style weights.
+
+The workflow is visible in three states:
+
+<p align="center">
+  <img src="assets/gui-training.png" alt="Clover trainer showing the Storybook Anime dataset preview" width="1200">
+  <br><em>1. Inspect the image-caption pairs before training.</em>
+</p>
+
+<p align="center">
+  <img src="assets/gui-training-progress.png" alt="Clover trainer showing style training in progress" width="1200">
+  <br><em>2. Monitor training progress and logs while a run is in progress.</em>
+</p>
 
 ### Published recipes
 
@@ -110,6 +120,7 @@ is required and the shared 1.5 GB model is not rebuilt for every style.
 
 <p align="center">
   <img src="assets/gui-coreml.png" alt="Native Clover Core ML model window" width="1200">
+  <br><em>3. Export the trained style as a Core ML model.</em>
 </p>
 
 The **Core ML** tab has two paths: the trained `.safetensors` file and the
@@ -152,8 +163,10 @@ of every caption, and validate the set before training:
 python prepare_dataset.py /path/to/my-style --trigger "My Style"
 ```
 
-The bundled [`data/example-monet`](data/example-monet) folder is a complete
-three-image example. More detail is in [`data/README.md`](data/README.md).
+The bundled [`data/example-storybook-anime`](data/example-storybook-anime) folder
+contains a ten-pair excerpt from the [`GPT_Storybook_Anime_Style_Images`](https://huggingface.co/datasets/neonforestmist/GPT_Storybook_Anime_Style_Images)
+dataset. It is included as a documentation and UI-preview example, not as a
+complete training set. More detail is in [`data/README.md`](data/README.md).
 
 ## Command line
 

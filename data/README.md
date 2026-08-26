@@ -2,55 +2,66 @@
 
 A Clover style dataset is a Diffusers **imagefolder**: a directory with an
 `images/` folder and a `metadata.jsonl` file that pairs each image with a
-caption.
+caption. The trainer is designed for style LoRAs, so the images should share a
+recognizable visual language while varying the subjects, settings, and
+compositions.
 
 ```text
-data/example-monet/
+data/example-storybook-anime/
 ├── images/
-│   ├── gpt_monet_0001.png
-│   ├── gpt_monet_0002.png
-│   └── gpt_monet_0003.png
+│   ├── gpt_storybook_anime_0001.png
+│   ├── gpt_storybook_anime_0002.png
+│   └── …
 └── metadata.jsonl
 ```
 
 Each line of `metadata.jsonl` is one JSON object with two fields:
 
 ```json
-{"file_name": "images/gpt_monet_0001.png", "text": "Monet Style, a bakery interior with loaves of bread, pastries, and warm light, charming impressionist street shop atmosphere"}
+{"file_name": "images/gpt_storybook_anime_0001.png", "text": "Storybook Anime Style, an original young man with messy brown hair and tired eyes, wearing a faded blue jacket, sitting on stone steps outside a village shop, holding a small paper parcel, afternoon sunlight, no text, no watermark"}
 ```
 
 - **`file_name`** — path to the image, relative to the dataset directory.
-- **`text`** — the caption. Start every caption with the same **trigger phrase**
-  (here `Monet Style`) so the adapter learns to attach the style to that
-  phrase. At inference you then write `Monet Style, ...` to invoke it.
+- **`text`** — the caption. If you use a trigger phrase, start every caption
+  with the same phrase (here `Storybook Anime Style`) so the adapter learns to
+  attach the style to it. In the GUI, the trigger field is optional: when left
+  blank, the trainer infers the prefix before the first comma in the first
+  caption. At inference, write that phrase before the rest of the prompt.
 
-## What a good pair looks like
+## What images make a good style dataset?
 
 | | |
 |---|---|
-| **Image** | 512×512 or larger, square, clean, consistent in style. The three examples here are 1024×1024 and get resized to 512 during training. |
-| **Caption** | `trigger, subject, then a few style/lighting/mood cues`. Describe what is in the image, not how to paint it. Keep it natural. |
+| **Image** | 512×512 or larger, preferably square, clean, and free of watermarks or readable text. The local examples are 1024×1024 and get resized to 512 during training. |
+| **Coverage** | Keep the style consistent, but vary people, animals, objects, interiors, landscapes, lighting, distance, and composition so the LoRA learns a style rather than one repeated scene. |
+| **Caption** | `trigger, subject, then a few lighting/mood/environment cues`. Describe what is visible; do not write an instruction about how to paint it. |
+| **Consistency** | Use one exact trigger phrase at the beginning of every caption. Avoid mixing unrelated art styles or caption conventions in the same set. |
 
-Good captions for a Monet adapter:
+For a storybook-anime adapter, good image subjects include:
 
 ```text
-Monet Style, a quiet lily pond with floating blossoms, soft morning light, loose brushwork
-Monet Style, a village street after rain, reflections on wet stones, hazy atmosphere
-Monet Style, a garden table with tea cups and fresh flowers, sunlight through leaves
+Storybook Anime Style, two friends walking through a village market, warm afternoon light, gentle storybook mood
+Storybook Anime Style, a small cat curled on a sunlit porch, garden plants nearby, cozy atmosphere
+Storybook Anime Style, a quiet train platform after rain, puddle reflections, soft lantern glow
 ```
 
 Aim for **50–150 pairs** for a single style. Consistency of style across the
 set matters more than raw count.
 
-## The example
+## The bundled example
 
-`example-monet/` holds three real pairs pulled from
-[`neonforestmist/GPT_Monet_Style_Images`](https://huggingface.co/datasets/neonforestmist/GPT_Monet_Style_Images),
-which has the full 100-pair set. Validate any dataset before training:
+`example-storybook-anime/` holds the first 10 image-caption pairs as a small
+excerpt from [`neonforestmist/GPT_Storybook_Anime_Style_Images`](https://huggingface.co/datasets/neonforestmist/GPT_Storybook_Anime_Style_Images),
+which contains the full 100-pair synthetic dataset. The excerpt is intended to
+make the required folder structure and the kinds of useful images/captions
+concrete; use a larger, varied set for actual training. Validate any dataset
+before training:
 
 ```bash
-python prepare_dataset.py data/example-monet --trigger "Monet Style"
+python prepare_dataset.py data/example-storybook-anime --trigger "Storybook Anime Style"
 ```
 
-You can train directly against a local folder or against a Hub dataset id — see
-the top-level [README](../README.md).
+The command-line wrapper can train from a local folder or a Hub dataset id. The
+desktop GUI currently expects a local folder so it can validate and preview the
+images before training. See the top-level [README](../README.md) for the CLI
+workflow.

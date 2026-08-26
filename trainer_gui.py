@@ -118,7 +118,7 @@ class CloverTrainerWindow(QMainWindow):
         self._preview_coreml_command()
 
         if demo:
-            self.dataset_edit.setText("data/example-monet")
+            self.dataset_edit.setText("data/example-storybook-anime")
             self.dataset_edit.setCursorPosition(0)
             self._load_dataset_preview()
         if selected_tab == "coreml":
@@ -169,7 +169,8 @@ class CloverTrainerWindow(QMainWindow):
         layout.addWidget(self._heading("Train a style"))
         intro = QLabel(
             "Choose one dataset folder containing images/ and metadata.jsonl. "
-            "Clover fills the trigger phrase from the captions; you can edit it before training."
+            "The trigger phrase is optional: leave it blank to infer it from the first caption, "
+            "or enter one that starts every caption."
         )
         intro.setWordWrap(True)
         layout.addWidget(intro)
@@ -185,8 +186,8 @@ class CloverTrainerWindow(QMainWindow):
         )
         self.trigger_edit = QLineEdit()
         self.trigger_edit.setMinimumWidth(780)
-        self.trigger_edit.setPlaceholderText("e.g. Storybook Anime Style")
-        form.addRow("Trigger phrase", self.trigger_edit)
+        self.trigger_edit.setPlaceholderText("Optional, e.g. Storybook Anime Style")
+        form.addRow("Trigger phrase (optional)", self.trigger_edit)
         layout.addLayout(form)
 
         self.training_destination = QLabel(

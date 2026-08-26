@@ -5,15 +5,15 @@ A Clover style dataset is a Diffusers *imagefolder*: a directory containing an
 `images/` folder and a `metadata.jsonl` file. Each line of `metadata.jsonl`
 pairs one image with its caption:
 
-    {"file_name": "images/0001.png", "text": "Monet Style, a quiet lily pond"}
+    {"file_name": "images/0001.png", "text": "Storybook Anime Style, a quiet village garden"}
 
 This script checks that every referenced image exists, opens cleanly, and is a
 reasonable size, and that every caption is a non-empty string. It prints a
 short report and exits non-zero if anything is wrong, so you never launch a
 2-hour training run against a broken dataset.
 
-    python prepare_dataset.py data/example-monet
-    python prepare_dataset.py data/example-monet --trigger "Monet Style"
+    python prepare_dataset.py data/example-storybook-anime
+    python prepare_dataset.py data/example-storybook-anime --trigger "Storybook Anime Style"
 """
 
 from __future__ import annotations
