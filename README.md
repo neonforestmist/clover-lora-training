@@ -69,18 +69,32 @@ localhost and there is no share mode.
 ## Training workspace
 
 Choose a local dataset folder containing `images/` and `metadata.jsonl`.
-The **Trigger phrase** is optional. Leave it blank and the trainer derives it
-from the text before the first comma in the first caption. If you provide one,
-the trainer checks that it appears at the start of every caption. Select
-**Check dataset** to verify and preview it, then select **Train style**.
-Every valid metadata row is loaded; a
-100-image folder reports and previews all 100 training pairs.
+The **Trigger phrase** is optional; when blank, it is derived from the first
+caption. Select **Check dataset** to preview every valid pair, then select
+**Train style**.
 
-The app derives the style name from the folder name, checks that a supplied
-trigger starts every caption, uses Clover's standard rank-16 settings, and
-saves the result under `outputs/<folder-name>-lora`. Logs are available under
-**Show log and samples**, but there are no additional training inputs. If a run
-is interrupted, selecting **Train style** again resumes its latest checkpoint.
+The folder name becomes the style name. Training uses Clover's rank-16 settings
+and saves to `outputs/<folder-name>-lora`; interrupted runs resume from the
+latest checkpoint. Logs are available under **Show log and samples**.
+
+### Example training data
+
+The bundled ten-pair [Storybook Anime excerpt](data/example-storybook-anime) is
+for documentation and UI preview. Click an image to open the full 512×512 file.
+
+| 1 | 2 | 3 | 4 | 5 |
+|:---:|:---:|:---:|:---:|:---:|
+| [![Storybook Anime example 1](data/example-storybook-anime/images/gpt_storybook_anime_0001.png)](data/example-storybook-anime/images/gpt_storybook_anime_0001.png) | [![Storybook Anime example 2](data/example-storybook-anime/images/gpt_storybook_anime_0002.png)](data/example-storybook-anime/images/gpt_storybook_anime_0002.png) | [![Storybook Anime example 3](data/example-storybook-anime/images/gpt_storybook_anime_0003.png)](data/example-storybook-anime/images/gpt_storybook_anime_0003.png) | [![Storybook Anime example 4](data/example-storybook-anime/images/gpt_storybook_anime_0004.png)](data/example-storybook-anime/images/gpt_storybook_anime_0004.png) | [![Storybook Anime example 5](data/example-storybook-anime/images/gpt_storybook_anime_0005.png)](data/example-storybook-anime/images/gpt_storybook_anime_0005.png) |
+| 6 | 7 | 8 | 9 | 10 |
+| [![Storybook Anime example 6](data/example-storybook-anime/images/gpt_storybook_anime_0006.png)](data/example-storybook-anime/images/gpt_storybook_anime_0006.png) | [![Storybook Anime example 7](data/example-storybook-anime/images/gpt_storybook_anime_0007.png)](data/example-storybook-anime/images/gpt_storybook_anime_0007.png) | [![Storybook Anime example 8](data/example-storybook-anime/images/gpt_storybook_anime_0008.png)](data/example-storybook-anime/images/gpt_storybook_anime_0008.png) | [![Storybook Anime example 9](data/example-storybook-anime/images/gpt_storybook_anime_0009.png)](data/example-storybook-anime/images/gpt_storybook_anime_0009.png) | [![Storybook Anime example 10](data/example-storybook-anime/images/gpt_storybook_anime_0010.png)](data/example-storybook-anime/images/gpt_storybook_anime_0010.png) |
+
+[`metadata.jsonl`](data/example-storybook-anime/metadata.jsonl) maps each image
+to its caption. Two exact rows:
+
+```jsonl
+{"file_name":"images/gpt_storybook_anime_0001.png","text":"Storybook Anime Style, an original young man with messy brown hair and tired eyes, wearing a faded blue jacket, sitting on stone steps outside a village shop, holding a small paper parcel, afternoon sunlight, no text, no watermark"}
+{"file_name":"images/gpt_storybook_anime_0002.png","text":"Storybook Anime Style, two original teenage girls walking together under umbrellas on a rainy village street, one wearing a navy rain cape and the other a muted green cardigan and skirt, puddle reflections, soft lantern glow, intimate rainy-day atmosphere, no text, no watermark"}
+```
 
 On macOS, inline epoch image previews are disabled because repeatedly loading
 the complete inference pipeline can exhaust unified memory and swap. This does
@@ -163,29 +177,8 @@ of every caption, and validate the set before training:
 python prepare_dataset.py /path/to/my-style --trigger "My Style"
 ```
 
-The bundled [`data/example-storybook-anime`](data/example-storybook-anime) folder
-contains a ten-pair excerpt from the [`GPT_Storybook_Anime_Style_Images`](https://huggingface.co/datasets/neonforestmist/GPT_Storybook_Anime_Style_Images)
-dataset. It is included as a documentation and UI-preview example, not as a
-complete training set. More detail is in [`data/README.md`](data/README.md).
-
-### Bundled ten-image excerpt
-
-Click any image to open the full 512×512 file committed to this repository.
-
-| 1 | 2 | 3 | 4 | 5 |
-|:---:|:---:|:---:|:---:|:---:|
-| [![Storybook Anime example 1](data/example-storybook-anime/images/gpt_storybook_anime_0001.png)](data/example-storybook-anime/images/gpt_storybook_anime_0001.png) | [![Storybook Anime example 2](data/example-storybook-anime/images/gpt_storybook_anime_0002.png)](data/example-storybook-anime/images/gpt_storybook_anime_0002.png) | [![Storybook Anime example 3](data/example-storybook-anime/images/gpt_storybook_anime_0003.png)](data/example-storybook-anime/images/gpt_storybook_anime_0003.png) | [![Storybook Anime example 4](data/example-storybook-anime/images/gpt_storybook_anime_0004.png)](data/example-storybook-anime/images/gpt_storybook_anime_0004.png) | [![Storybook Anime example 5](data/example-storybook-anime/images/gpt_storybook_anime_0005.png)](data/example-storybook-anime/images/gpt_storybook_anime_0005.png) |
-| 6 | 7 | 8 | 9 | 10 |
-| [![Storybook Anime example 6](data/example-storybook-anime/images/gpt_storybook_anime_0006.png)](data/example-storybook-anime/images/gpt_storybook_anime_0006.png) | [![Storybook Anime example 7](data/example-storybook-anime/images/gpt_storybook_anime_0007.png)](data/example-storybook-anime/images/gpt_storybook_anime_0007.png) | [![Storybook Anime example 8](data/example-storybook-anime/images/gpt_storybook_anime_0008.png)](data/example-storybook-anime/images/gpt_storybook_anime_0008.png) | [![Storybook Anime example 9](data/example-storybook-anime/images/gpt_storybook_anime_0009.png)](data/example-storybook-anime/images/gpt_storybook_anime_0009.png) | [![Storybook Anime example 10](data/example-storybook-anime/images/gpt_storybook_anime_0010.png)](data/example-storybook-anime/images/gpt_storybook_anime_0010.png) |
-
-The first three rows of the bundled [`metadata.jsonl`](data/example-storybook-anime/metadata.jsonl)
-show the exact image-to-caption mapping consumed by the trainer:
-
-```jsonl
-{"file_name":"images/gpt_storybook_anime_0001.png","text":"Storybook Anime Style, an original young man with messy brown hair and tired eyes, wearing a faded blue jacket, sitting on stone steps outside a village shop, holding a small paper parcel, afternoon sunlight, no text, no watermark"}
-{"file_name":"images/gpt_storybook_anime_0002.png","text":"Storybook Anime Style, two original teenage girls walking together under umbrellas on a rainy village street, one wearing a navy rain cape and the other a muted green cardigan and skirt, puddle reflections, soft lantern glow, intimate rainy-day atmosphere, no text, no watermark"}
-{"file_name":"images/gpt_storybook_anime_0003.png","text":"Storybook Anime Style, an original young woman with freckles and soft green eyes, wearing a dark apron and garden gloves, kneeling beside a flower bed with soil on her hands, warm morning sunlight, no text, no watermark"}
-```
+The complete Storybook Anime sample and format notes are in
+[`data/README.md`](data/README.md).
 
 ## Command line
 
