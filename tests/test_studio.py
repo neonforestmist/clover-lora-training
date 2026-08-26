@@ -91,7 +91,10 @@ class CloverStudioTests(unittest.TestCase):
             False,
         )
 
-        self.assertIn("accelerate launch", command)
+        self.assertRegex(
+            command,
+            r"accelerate(?:\.commands\.accelerate_cli)? launch",
+        )
         self.assertIn("--max_train_steps 5", command)
         self.assertIn("--max_train_samples 4", command)
         self.assertNotIn("--push_to_hub", command)
